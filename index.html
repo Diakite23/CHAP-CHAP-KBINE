@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ME RECHARGER - Recharge Mobile</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <!-- PAGE DE CONNEXION -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="logo-container">
+                <div class="logo-placeholder">LOGO</div>
+            </div>
+
+            <div class="login-header">
+                <h1>ME RECHARGER</h1>
+                <p>Recharge Mobile Facile et Rapide</p>
+            </div>
+
+            <div class="welcome-banner compact-onboarding">
+                <span class="welcome-badge">BIENVENUE</span>
+                <h2>Rechargez en toute confiance</h2>
+                <p>Une expérience simple, rapide et sécurisée pour vos pass, unités et paiements mobiles.</p>
+                <div class="welcome-features">
+                    <div class="welcome-feature">
+                        <span class="feature-icon">🔓</span>
+                        <div class="feature-text">
+                            <strong>Sécurisé</strong>
+                            <span>Vos achats restent simples et protégés.</span>
+                        </div>
+                    </div>
+                    <div class="welcome-feature">
+                        <span class="feature-icon">⚡</span>
+                        <div class="feature-text">
+                            <strong>Rapide</strong>
+                            <span>Rechargez vos pass et unités en quelques instants.</span>
+                        </div>
+                    </div>
+                    <div class="welcome-feature">
+                        <span class="feature-icon">📱</span>
+                        <div class="feature-text">
+                            <strong>Pratique</strong>
+                            <span>Paiement mobile, favoris et suivi de vos commandes.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="login-form">
+                <div class="form-group">
+                    <label for="phone">Numéro de téléphone</label>
+                    <input type="tel" id="phone" placeholder="Entrez votre numéro" maxlength="12">
+                    <span class="phone-format">+225 XX XX XX XX XX</span>
+                </div>
+                <button type="button" class="btn btn-primary btn-large" id="loginBtn">Continuer</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE CREATION PIN -->
+    <div id="createPinPage" class="page">
+        <div class="pin-container">
+            <div class="logo-container">
+                <div class="logo-placeholder">LOGO</div>
+            </div>
+
+            <div class="pin-form">
+                <div class="pin-header">
+                    <h1>Créer votre code PIN</h1>
+                    <p>Choisissez un code PIN à 4 chiffres pour sécuriser votre compte</p>
+                    <div class="pin-tip">
+                        <span>⌨️</span>
+                        <span>Utilisez le clavier numérique pour saisir vos 4 chiffres.</span>
+                    </div>
+                </div>
+
+                <div class="pin-display">
+                    <div class="pin-circle" id="pin1"></div>
+                    <div class="pin-circle" id="pin2"></div>
+                    <div class="pin-circle" id="pin3"></div>
+                    <div class="pin-circle" id="pin4"></div>
+                </div>
+
+                <input type="tel" id="pinInput" maxlength="4" pattern="[0-9]*" inputmode="numeric" style="position: absolute; opacity: 0; pointer-events: none;" />
+
+                <p class="pin-info" id="createPinInfo"></p>
+                <div class="pin-links">
+                    <button type="button" class="pin-link-btn" onclick="handleForgotPin()">Mot de passe oublié ?</button>
+                    <button type="button" class="pin-link-btn" onclick="changePhoneNumber()">Changer de numéro</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE CONFIRMATION PIN -->
+    <div id="confirmPinPage" class="page">
+        <div class="pin-container">
+            <div class="logo-container">
+                <div class="logo-placeholder">LOGO</div>
+            </div>
+
+            <div class="pin-form">
+                <div class="pin-header">
+                    <h1>Confirmer votre code PIN</h1>
+                    <p>Saisissez à nouveau votre code PIN pour valider</p>
+                    <div class="pin-tip">
+                        <span>🔐</span>
+                        <span>Ressaisissez exactement le même code pour confirmer.</span>
+                    </div>
+                </div>
+
+                <div class="pin-display">
+                    <div class="pin-circle" id="confirmPin1"></div>
+                    <div class="pin-circle" id="confirmPin2"></div>
+                    <div class="pin-circle" id="confirmPin3"></div>
+                    <div class="pin-circle" id="confirmPin4"></div>
+                </div>
+
+                <input type="tel" id="confirmPinInput" maxlength="4" pattern="[0-9]*" inputmode="numeric" style="position: absolute; opacity: 0; pointer-events: none;" />
+
+                <p class="pin-info" id="confirmPinInfo"></p>
+                <div class="pin-links">
+                    <button type="button" class="pin-link-btn" onclick="handleForgotPin()">Mot de passe oublié ?</button>
+                    <button type="button" class="pin-link-btn" onclick="changePhoneNumber()">Changer de numéro</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE PRINCIPALE -->
+    <div id="mainPage" class="page">
+        <div class="mobile-header">
+            <div class="logo-container logo-container--header">
+                <div class="logo-placeholder">LOGO</div>
+            </div>
+            <h1>ME RECHARGER</h1>
+            <p id="userPhone" class="user-info"></p>
+        </div>
+
+        <div class="main-content">
+            <!-- Section numéro de téléphone -->
+            <div class="phone-section">
+                <div class="section-title-row">
+                    <label>Numéro de téléphone</label>
+                    <button type="button" class="favorite-toggle-btn" id="favoriteToggleBtn" onclick="toggleFavorite()">
+                        <span class="favorite-icon">❤</span>
+                        <span id="favoriteToggleText">Favori</span>
+                    </button>
+                </div>
+                <input type="tel" id="mainPhone" placeholder="Entrez votre numéro" value="">
+                <div class="favorites-panel">
+                    <p class="favorites-title">Numéros favoris</p>
+                    <div id="favoriteNumbersList" class="favorite-list">
+                        <p class="empty-inline">Ajoutez vos numéros fréquents pour les retrouver ici.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Réseau détecté automatiquement -->
+            <div class="operator-section auto-operator-section">
+                <label>Réseau détecté automatiquement</label>
+                <div class="detected-operator-card">
+                    <div class="detected-operator-icon">📡</div>
+                    <div class="detected-operator-copy">
+                        <strong id="detectedOperatorValue">En attente du numéro</strong>
+                        <p id="detectedOperatorHint">Le réseau sera reconnu automatiquement à partir des préfixes 07, 05 ou 01.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cartes de sélection -->
+            <div class="cards-section">
+                <h2>Choisissez votre type de recharge</h2>
+                <div class="cards-grid">
+                    <div class="card purchase-card" onclick="goToPassSelection('mix')">
+                        <div class="card-icon">🎫</div>
+                        <h3>Achat de PASS</h3>
+                        <p>Internet, Mix et données</p>
+                        <span class="card-arrow">→</span>
+                    </div>
+                    <div class="card purchase-card" onclick="goToUnits()">
+                        <div class="card-icon">💰</div>
+                        <h3>Achat d'Unités</h3>
+                        <p>Crédit d'appels</p>
+                        <span class="card-arrow">→</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="history-section">
+                <div class="section-title-row">
+                    <h2>Commandes récentes</h2>
+                    <span class="history-pill">Historique</span>
+                </div>
+                <div id="recentOrdersList" class="recent-orders-list">
+                    <p class="empty-state">Aucune commande récente pour le moment.</p>
+                </div>
+            </div>
+
+            <!-- Bouton déconnexion -->
+            <button class="btn btn-secondary" onclick="logout()" style="margin-top: 20px;">Déconnexion</button>
+        </div>
+    </div>
+
+    <!-- PAGE SÉLECTION DE PASS -->
+    <div id="passPage" class="page">
+        <div class="mobile-header">
+            <button class="btn-back" onclick="goBack()">← Retour</button>
+            <div class="logo-container logo-container--header">
+                <div class="logo-placeholder">LOGO</div>
+            </div>
+            <h1>PASS DISPONIBLES</h1>
+            <p id="passOperator"></p>
+        </div>
+
+        <div class="pass-content">
+            <!-- Onglets Pass -->
+            <div class="tabs-container">
+                <button id="tabMixBtn" class="tab-btn active" data-tab="mix" onclick="switchTab('mix')">PASS MIX</button>
+                <button id="tabInternetBtn" class="tab-btn" data-tab="internet" onclick="switchTab('internet')">PASS INTERNET</button>
+            </div>
+
+            <!-- Liste des PASS Mix -->
+            <div id="tabMix" class="tab-content active">
+                <div id="passMixList" class="pass-list">
+                    <!-- Généré dynamiquement -->
+                </div>
+            </div>
+
+            <!-- Liste des PASS Internet -->
+            <div id="tabInternet" class="tab-content">
+                <div id="passInternetList" class="pass-list">
+                    <!-- Généré dynamiquement -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE UNITÉS -->
+    <div id="unitsPage" class="page">
+        <div class="mobile-header">
+            <button class="btn-back" onclick="goBack()">← Retour</button>
+            <div class="logo-container logo-container--header">
+                <div class="logo-placeholder">LOGO</div>
+            </div>
+            <h1>ACHAT D'UNITÉS</h1>
+            <p id="unitsOperator"></p>
+        </div>
+
+        <div class="units-content">
+            <!-- Section saisie personnalisée -->
+            <div class="custom-unit-section">
+                <h3>Montant personnalisé</h3>
+                <div class="custom-unit-form">
+                    <input type="number" id="unitAmountInput" placeholder="Saisissez le montant" min="100" step="100">
+                    <button class="btn btn-primary" onclick="handleUnitPurchase()">Continuer</button>
+                </div>
+            </div>
+
+            <!-- Onglets de montants prédéfinis -->
+            <h3 style="margin-top: 32px; margin-bottom: 16px;">Montants prédéfinis</h3>
+            <div class="units-list">
+                <div class="unit-item" onclick="selectUnit(1000, 'FCFA')">
+                    <div class="unit-amount">1 000 FCFA</div>
+                    <div class="unit-credit">Crédit immédiat</div>
+                    <div class="unit-price">1 030 FCFA</div>
+                </div>
+                <div class="unit-item" onclick="selectUnit(2000, 'FCFA')">
+                    <div class="unit-amount">2 000 FCFA</div>
+                    <div class="unit-credit">Crédit immédiat</div>
+                    <div class="unit-price">2 030 FCFA</div>
+                </div>
+                <div class="unit-item" onclick="selectUnit(5000, 'FCFA')">
+                    <div class="unit-amount">5 000 FCFA</div>
+                    <div class="unit-credit">Crédit immédiat</div>
+                    <div class="unit-price">5 030 FCFA</div>
+                </div>
+                <div class="unit-item" onclick="selectUnit(10000, 'FCFA')">
+                    <div class="unit-amount">10 000 FCFA</div>
+                    <div class="unit-credit">Crédit immédiat</div>
+                    <div class="unit-price">10 030 FCFA</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE RÉCAPITULATIF -->
+    <div id="summaryPage" class="page">
+        <div class="mobile-header">
+            <button class="btn-back" onclick="goBack()">← Retour</button>
+            <div class="logo-container logo-container--header">
+                <div class="logo-placeholder">LOGO</div>
+            </div>
+            <h1>RÉCAPITULATIF</h1>
+        </div>
+
+        <div class="summary-content">
+            <!-- Ticket récapitulatif -->
+            <div class="summary-ticket">
+                <div class="ticket-chip-row">
+                    <span class="badge">Souscription Pass</span>
+                    <span class="ticket-status">Paiement sécurisé</span>
+                </div>
+
+                <div class="summary-header">
+                    <p class="summary-kicker">Détail de votre achat</p>
+                    <h2 id="summaryPassName">Chargement...</h2>
+                </div>
+
+                <div class="summary-lines">
+                    <div class="summary-line">
+                        <span class="line-label">Montant du pass</span>
+                        <span class="line-value" id="summaryAmount">0 F</span>
+                    </div>
+                    <div class="summary-line">
+                        <span class="line-label">Frais de service</span>
+                        <span class="line-value" id="summaryFee">30 F</span>
+                    </div>
+                    <div class="summary-line total-line">
+                        <span class="line-label">Total à payer</span>
+                        <span class="line-value" id="summaryTotal">0 F</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instructions de paiement -->
+            <div class="summary-section">
+                <h3>Instructions de paiement</h3>
+                <div class="ussd-instructions card">
+                    <p id="summaryInstructions">Chargement...</p>
+                </div>
+            </div>
+
+            <!-- Nouveau bloc numéro de paiement -->
+            <div class="payment-number-section">
+                <h3>Numéro de téléphone pour le paiement</h3>
+                <div class="payment-number-input">
+                    <div class="operator-icon" id="paymentOperatorIcon">
+                        <!-- Icône opérateur -->
+                    </div>
+                    <input type="tel" id="paymentPhoneInput" placeholder="Entrez votre numéro" maxlength="12" value="">
+                </div>
+                <p class="payment-note">Le débit sera effectué sur ce numéro</p>
+            </div>
+
+            <!-- Bloc d'information -->
+            <div class="info-warning">
+                <div class="info-icon">⚠️</div>
+                <div class="info-text">Important : Le traitement peut prendre jusqu'à 5 minutes. Vous recevrez une confirmation par SMS.</div>
+            </div>
+
+            <button id="confirmPaymentBtn" class="btn btn-primary btn-large" onclick="processPayment()">
+                <span class="lock-icon">🔒</span> Confirmer 0 F
+            </button>
+        </div>
+    </div>
+
+    <!-- PAGE PAIEMENT (SÉLECTION RÉSEAU) -->
+    <div id="paymentPage" class="page">
+        <div class="mobile-header">
+            <button class="btn-back" onclick="goBack()">← Retour</button>
+            <div class="logo-container logo-container--header">
+                <div class="logo-placeholder">LOGO</div>
+            </div>
+            <h1>CHOISIR LE RÉSEAU</h1>
+        </div>
+
+        <div class="payment-content">
+            <div class="payment-summary">
+                <h2>Réseau de paiement</h2>
+                <p>Sélectionnez votre réseau mobile pour procéder au paiement</p>
+            </div>
+            
+            <div class="payment-methods">
+                <button class="payment-btn" onclick="selectPaymentNetwork(this, 'ORANGE')">
+                    <img src="images/orange.png.png" alt="Orange Money" class="payment-logo">
+                    <span>ORANGE MONEY</span>
+                </button>
+                <button class="payment-btn" onclick="selectPaymentNetwork(this, 'MOOV')">
+                    <img src="images/moov.png.png" alt="Moov Money" class="payment-logo">
+                    <span>MOOV MONEY</span>
+                </button>
+                <button class="payment-btn" onclick="selectPaymentNetwork(this, 'MTN')">
+                    <img src="images/mtn.png.png" alt="MTN Money" class="payment-logo">
+                    <span>MTN MONEY</span>
+                </button>
+                <button class="payment-btn" onclick="selectPaymentNetwork(this, 'WAVE')">
+                    <img src="images/wave.png.png" alt="Wave" class="payment-logo">
+                    <span>WAVE</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE TRAITEMENT PAIEMENT -->
+    <div id="processingPage" class="page">
+        <div class="processing-container">
+            <div class="processing-card">
+                <div class="logo-container logo-container--header">
+                    <div class="logo-placeholder">LOGO</div>
+                </div>
+                <div class="spinner-container">
+                    <div class="spinner"></div>
+                </div>
+                <h2 id="processingTitle">Traitement en cours...</h2>
+                <p id="processingMessage">Initialisation...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE SUCCÈS -->
+    <div id="successPage" class="page">
+        <div class="success-content">
+            <div class="success-card">
+                <div class="success-icon">✓</div>
+                <h2>Paiement confirmé</h2>
+                <p id="successOrderText" class="success-summary-text">Votre commande a bien été prise en compte.</p>
+
+                <div class="success-details">
+                    <div class="detail-line">
+                        <span>Réseau</span>
+                        <span id="successNetwork">-</span>
+                    </div>
+                    <div class="detail-line">
+                        <span>Numéro</span>
+                        <span id="successPhone">-</span>
+                    </div>
+                    <div class="detail-line">
+                        <span>Total payé</span>
+                        <span id="successTotal">0 F</span>
+                    </div>
+                </div>
+
+                <div class="success-actions">
+                    <button type="button" class="btn btn-primary btn-large" onclick="returnToHome()">Retour à l'accueil</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="support-footer">
+        <a class="support-btn whatsapp" href="https://wa.me/22500000000" target="_blank" rel="noopener">
+            <span>💬</span>
+            <span>WhatsApp</span>
+        </a>
+        <a class="support-btn call" href="tel:+22500000000">
+            <span>📞</span>
+            <span>Appel</span>
+        </a>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
